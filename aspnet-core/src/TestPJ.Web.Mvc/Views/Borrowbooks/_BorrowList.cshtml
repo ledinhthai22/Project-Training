@@ -1,0 +1,77 @@
+@model TestPJ.Web.Models.BorrowBook.IndexViewModel
+@using TestPJ
+@using TestPJ.BorrowBook
+
+@if (Model.Items != null && Model.Items.Count > 0)
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered table-hover dt-responsive" id="BorrowTable">
+            <thead>
+                <tr>
+                    <th style="width: 40px;">
+                        <input type="checkbox" id="select-all" />
+                    </th>
+                    <th>@L("BookName")</th>
+                    <th>@L("Author")</th>
+                    <th>@L("Category")</th>
+                    <th>@L("BorrowDate")</th>
+                    <th>@L("ReturnDate")</th>
+                    <th>@L("BorrowName")</th>
+                    <th>@L("Status")</th>
+                    <th style="width: 150px;">@L("Actions")</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr data-borrow-id="@item.Id">
+                        <td>
+                            <input type="checkbox" class="borrow-checkbox" value="@item.Id" />
+                        </td>
+                        <td>@item.BookName</td>
+                        <td>
+                            @item.Author
+                            @if (!string.IsNullOrEmpty(item.OriginalAuthorName) && item.Author != item.OriginalAuthorName)
+                            {
+                                <i class="fa fa-info-circle text-warning ms-1" title="Gốc: @item.OriginalAuthorName (@item.OriginalAuthorAge, @(item.OriginalAuthorSex == true ? "Nam" : "Nữ"))"></i>
+                            }
+                        </td>
+                        <td>
+                            @item.Category
+                            @if (!string.IsNullOrEmpty(item.OriginalCategoryName) && item.Category != item.OriginalCategoryName)
+                            {
+                                <i class="fa fa-info-circle text-warning ms-1" title="Gốc: @item.OriginalCategoryName"></i>
+                            }
+                        </td>
+                        <td>@item.BorrowDate.ToString("dd/MM/yyyy")</td>
+                        <td>@item.ReturnDate.Value.ToString("dd/MM/yyyy")</td>
+                        <td>@item.BorrowName</td>
+                        <td>
+                            @if (item.Status)
+                            {
+                                <span class="badge bg-success">@L("Returned")</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning">@L("NotReturned")</span>
+                            }
+                        </td>
+                        <td class="action-buttons">
+                            <button class="btn btn-sm btn-info btn-icon-only edit-borrow-info" title="Edit" data-borrow-id="@item.Id">
+                                <i class="fa fa-pencil"></i>
+                            </button>
+                            <button class="btn btn-sm btn-icon-only delete-borrow @(!item.Status ? "btn-secondary" : "btn-danger")" title="Delete" data-borrow-id="@item.Id" data-borrow-name="@item.BookName" data-status="@item.Status" @(item.Status  ? "disabled" : "")>
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="alert alert-info">@L("NoData")</div>
+}
+

@@ -1,0 +1,207 @@
+@using TestPJ.Web.Startup;
+@{
+    ViewBag.CurrentPageName = PageNames.Jobsetting;
+}
+
+<div class="ui-page-wrapper">
+
+    <!-- Page Header -->
+    <div class="ui-page-header">
+        <div class="ui-page-header__left">
+            <div>
+                <h1 class="ui-page-header__title">Job Scheduler</h1>
+                <p class="ui-page-header__sub">Quản lý và lên lịch background jobs</p>
+            </div>
+        </div>
+        <div class="ui-page-header__actions">
+            <button class="ui-btn ui-btn--outline ui-btn--sm" id="btn-run-selected" disabled>
+                Run selected
+            </button>
+            <button class="ui-btn ui-btn--outline ui-btn--sm ui-btn--danger" id="btn-disable-selected" disabled>
+                Disable
+            </button>
+            <button class="ui-btn ui-btn--primary" id="btn-schedule-selected">
+                Schedule selected
+            </button>
+        </div>
+    </div>
+
+    <!-- Table Card -->
+    <div class="ui-card">
+        <div class="ui-card__body" style="padding:0">
+            <div class="table-responsive">
+                <table class="ui-table" id="JobSettingTable">
+                    <thead>
+                        <tr>
+                            <th style="width:44px" class="text-center">
+                                <input type="checkbox" id="select-all" class="ui-checkbox" />
+                            </th>
+                            <th>Job Name</th>
+                            <th>Description</th>
+                            <th>Cron Expression</th>
+                            <th class="text-center">Status</th>
+                            <th class="text-center" style="width:110px">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="modal fade" id="JobSettingModal" tabindex="-1" data-bs-backdrop="static" aria-labelledby="modalTitle">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content ui-modal-content">
+
+            <!-- Header -->
+            <div class="ui-modal-header">
+                <div class="d-flex align-items-center justify-content-between w-100">
+                    <div>
+                        <h5 class="ui-modal-title" id="modalTitle">Cron Maker</h5>
+                        <p class="ui-page-header__sub" id="js-modal-job-subtitle" style="margin:0">Cấu hình biểu thức cron cho job đã chọn</p>
+                    </div>
+                    <button type="button" class="btn btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body">
+
+                <!-- Preset Chips -->
+                <div class="js-section-label">Preset nhanh</div>
+                <div class="js-chips" id="cronPresets">
+                    <button type="button" class="js-chip" data-preset="everyMin">Mỗi phút</button>
+                    <button type="button" class="js-chip" data-preset="every15">Mỗi 15 phút</button>
+                    <button type="button" class="js-chip" data-preset="hourly">Hằng giờ</button>
+                    <button type="button" class="js-chip js-chip--active" data-preset="daily">Hằng ngày</button>
+                    <button type="button" class="js-chip" data-preset="daily830">Hằng ngày 8:30</button>
+                    <button type="button" class="js-chip" data-preset="weekdays">T2–T6</button>
+                    <button type="button" class="js-chip" data-preset="weekly">Hằng tuần T2</button>
+                    <button type="button" class="js-chip" data-preset="monthly">Đầu tháng</button>
+                </div>
+
+                <!-- Cron Fields -->
+                <div class="js-section-label" style="margin-top:1.5rem">Trường cron</div>
+                <div class="js-cron-grid">
+
+                    <div class="js-cron-field">
+                        <div class="js-cron-field__header">
+                            <span class="js-cron-field__name">Seconds</span>
+                            <span class="js-cron-field__range">0–59</span>
+                        </div>
+                        <select class="js-cron-select" id="cronSeconds"></select>
+                    </div>
+
+                    <div class="js-cron-field">
+                        <div class="js-cron-field__header">
+                            <span class="js-cron-field__name">Minutes</span>
+                            <span class="js-cron-field__range">0–59</span>
+                        </div>
+                        <select class="js-cron-select" id="cronMinutes"></select>
+                    </div>
+
+                    <div class="js-cron-field">
+                        <div class="js-cron-field__header">
+                            <span class="js-cron-field__name">Hours</span>
+                            <span class="js-cron-field__range">0–23</span>
+                        </div>
+                        <select class="js-cron-select" id="cronHours"></select>
+                    </div>
+
+                    <div class="js-cron-field">
+                        <div class="js-cron-field__header">
+                            <span class="js-cron-field__name">Day</span>
+                            <span class="js-cron-field__range">1–31</span>
+                        </div>
+                        <select class="js-cron-select" id="cronDayOfMonth"></select>
+                    </div>
+
+                    <div class="js-cron-field">
+                        <div class="js-cron-field__header">
+                            <span class="js-cron-field__name">Month</span>
+                            <span class="js-cron-field__range">1–12</span>
+                        </div>
+                        <select class="js-cron-select" id="cronMonth"></select>
+                    </div>
+
+                    <div class="js-cron-field">
+                        <div class="js-cron-field__header">
+                            <span class="js-cron-field__name">Weekday</span>
+                            <span class="js-cron-field__range">0(Sun)–6</span>
+                        </div>
+                        <select class="js-cron-select" id="cronDayOfWeek"></select>
+                    </div>
+
+                </div>
+
+                <!-- Preview -->
+                @* <div class="js-cron-preview" id="cronPreviewBox">
+                    <div class="js-cron-preview__top">
+                        <span class="js-cron-preview__live">
+                            Live preview
+                        </span>
+                        <code class="js-cron-preview__expr" id="cronPreview">0 0 0 * * *</code>
+                    </div>
+                    <div class="js-cron-preview__tags" id="cronFieldTags"></div>
+                    <p class="js-cron-preview__human" id="cronHumanText">Every day at 00:00:00</p>
+                </div> *@
+
+                <!-- Enable Toggle -->
+               <div class="js-toggle-row">
+                    <div class="js-toggle-row__info">
+                        <span class="js-toggle-row__label">Enable job after saving</span>
+                        <span class="js-toggle-row__sub">Job sẽ được kích hoạt ngay sau khi lưu</span>
+                    </div>
+                    <div class="form-check form-switch mb-0">
+                        <input class="form-check-input" type="checkbox" role="switch" id="enableJobToggle" checked>
+                    </div>
+                </div> 
+
+            </div>
+
+            <!-- Footer -->
+            <div class="ui-modal-footer">
+                <span class="js-modal-footer__hint" style="font-size:12px; color:var(--ui-text-3)">
+                    Thay đổi có hiệu lực ngay sau khi lưu
+                </span>
+                <div class="d-flex gap-2">
+                    <button type="button" class="ui-btn ui-btn--outline" data-bs-dismiss="modal">Hủy bỏ</button>
+                    <button type="button" class="ui-btn ui-btn--primary" id="btnSaveTime">
+                        Save Schedule
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section styles {
+    <link rel="stylesheet" href="~/css/common-ui.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/jobsetting.css" asp-append-version="true" />
+}
+
+@section scripts {
+    <script>
+        $(function () {
+            $('#JobSettingTable').on('draw.dt', function () {
+                var $table = $(this);
+                var headers = [];
+                $table.find('thead th').each(function () {
+                    headers.push($(this).text().trim());
+                });
+
+                $table.find('tbody tr').each(function () {
+                    $(this).find('td').each(function (index) {
+                        if (index > 0 && headers[index]) {
+                            $(this).attr('data-label', headers[index]);
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+    <script src="~/view-resources/Views/JobSetting/Index.js" asp-append-version="true"></script>
+}

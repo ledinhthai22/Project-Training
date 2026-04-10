@@ -1,0 +1,96 @@
+@using TestPJ.Web.Startup
+@{
+    ViewBag.CurrentPageName = PageNames.About;
+    ViewBag.Title = L("About");
+}
+
+<div class="ui-page-wrapper">
+    <div class="ui-page-header">
+        <div class="ui-page-header__left">
+            <h1 class="ui-page-header__title">@L("About")</h1>
+            <p class="ui-page-header__sub">Thông tin về hệ thống và các công nghệ được sử dụng</p>
+        </div>
+    </div>
+
+    <div class="ui-card">
+        <div class="ui-card__body">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="mb-5">
+                        <h3 class="text-primary mb-3"><i class="fa fa-info-circle me-2"></i>Giới thiệu</h3>
+                        <p class="text-muted" style="line-height: 1.8;">
+                            Đây là hệ thống quản lý thư viện được xây dựng dựa trên nền tảng <strong>ASP.NET Boilerplate</strong> và <strong>Module Zero</strong>.
+                            Hệ thống cung cấp các tính năng quản lý sách, tác giả, thể loại, người mượn và quy trình phê duyệt mượn/trả sách một cách toàn diện.
+                        </p>
+                    </div>
+
+                    <div class="mb-5">
+                        <h3 class="text-primary mb-3"><i class="fa fa-cogs me-2"></i>Công nghệ cốt lõi</h3>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="p-4 border rounded bg-light h-100">
+                                    <h5 class="fw-bold"><i class="fa fa-server text-success me-2"></i>ASP.NET Boilerplate</h5>
+                                    <p class="text-muted small mb-0 mt-2">
+                                        Framework ứng dụng mạnh mẽ xây dựng trên ASP.NET Core. Hỗ trợ sẵn Authorization, Dependency Injection, Validation, Localization, Background Jobs (Hangfire) và SignalR.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-4 border rounded bg-light h-100">
+                                    <h5 class="fw-bold"><i class="fa fa-layer-group text-info me-2"></i>Kiến trúc N-Layer</h5>
+                                    <p class="text-muted small mb-0 mt-2">
+                                        Áp dụng Domain Driven Design (DDD) với các tầng rõ ràng: Domain, Application, Infrastructure và Presentation. Sử dụng Entity Framework Core và AutoMapper.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <h3 class="text-primary mb-3"><i class="fa fa-shield-alt me-2"></i>Module Zero & Bảo mật</h3>
+                        <p class="text-muted" style="line-height: 1.8;">
+                            Hệ thống tích hợp <strong>Module Zero</strong> dựa trên Microsoft ASP.NET Core Identity, cung cấp các tính năng quản trị mạnh mẽ:
+                        </p>
+                        <ul class="list-unstyled text-muted mt-3">
+                            <li class="mb-2"><i class="fa fa-check text-success me-2"></i> Quản lý đa khách hàng (Multi-tenancy)</li>
+                            <li class="mb-2"><i class="fa fa-check text-success me-2"></i> Quản lý Người dùng & Vai trò (Users & Roles)</li>
+                            <li class="mb-2"><i class="fa fa-check text-success me-2"></i> Phân quyền chi tiết (Permission Management)</li>
+                            <li class="mb-2"><i class="fa fa-check text-success me-2"></i> Ghi nhật ký hệ thống (Audit Logging)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="p-4 border rounded bg-soft-primary">
+                        <h4 class="fw-bold text-primary mb-4">Tài liệu tham khảo</h4>
+                        <ul class="list-unstyled">
+                            <li class="mb-3">
+                                <a href="https://www.aspnetboilerplate.com/Pages/Documents" target="_blank" class="text-decoration-none text-dark fw-500 hover-primary">
+                                    <i class="fa fa-book me-2 text-primary"></i> ASP.NET Boilerplate Docs
+                                </a>
+                            </li>
+                            <li class="mb-3">
+                                <a href="https://docs.microsoft.com/en-us/aspnet/core" target="_blank" class="text-decoration-none text-dark fw-500 hover-primary">
+                                    <i class="fab fa-microsoft me-2 text-info"></i> ASP.NET Core Docs
+                                </a>
+                            </li>
+                            <li class="mb-3">
+                                <a href="https://github.com/aspnetboilerplate/module-zero-core-template" target="_blank" class="text-decoration-none text-dark fw-500 hover-primary">
+                                    <i class="fab fa-github me-2 text-dark"></i> Source Code Template
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section styles {
+    <style>
+        .hover-primary:hover {
+            color: var(--ui-primary) !important;
+        }
+    </style>
+}

@@ -1,0 +1,171 @@
+@using TestPJ.Authorization
+@{
+    Layout = null;
+}
+<div class="modal-header">
+    <h5 class="modal-title">Pending Approvals</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+<div class="modal-body">
+    <table id="ApprovalsTable" class="table table-striped table-bordered w-100">
+        <thead>
+        <tr>
+            <th>Id</th>
+            <th>PersonId</th>
+            <th>Created</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+    </table>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+</div>
+
+<div class="modal fade" id="ApprovalDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Compare Changes</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <table class="table table-sm">
+                    <thead>
+                    <tr><th>Field</th><th>Current</th><th>Proposed</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr><td>Name</td><td id="cur-name"></td><td id="prop-name"></td></tr>
+                    <tr><td>Surname</td><td id="cur-surname"></td><td id="prop-surname"></td></tr>
+                    <tr><td>Email</td><td id="cur-email"></td><td id="prop-email"></td></tr>
+                    </tbody>
+                </table>
+                <div class="mb-3">
+                    <label class="form-label">Reject reason</label>
+                    <textarea id="reject-reason" class="form-control" rows="2"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                @* @if (IsGranted(PermissionNames.Pages_Tenant_PhoneBook_Approve))
+                { *@
+                    <button type="button" class="btn btn-danger" id="btn-reject">Reject</button>
+                    <button type="button" class="btn btn-success" id="btn-approve">Approve</button>
+                @* } *@
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    (function () {
+        var $host = $('#ApprovalsModal');
+        function initTable() {
+            var $tbl = $host.find('#ApprovalsTable');
+            if (!$.fn || !$.fn.DataTable) {
+                abp.ajax({ url: abp.appPath + 'PhoneBook/ApprovalsData', type: 'GET' })
+                    .done(function (res) {
+                        var data = res.data || [];
+                        var tbody = $('<tbody/>');
+                        data.forEach(function (r) {
+                            var tr = $('<tr/>');
+                            tr.append($('<td/>').text(r.id));
+                            tr.append($('<td/>').text(r.personId));
+                            tr.append($('<td/>').text(new Date(r.creationTime).toLocaleString()));
+                            tr.append($('<td/>').html('<button class="btn btn-sm btn-info view-detail" data-id="' + r.id + '"><i class="fa fa-eye"></i> View</button>'));
+                            tbody.append(tr);
+                        });
+                        var thead = $tbl.find('thead');
+                        $tbl.empty().append(thead).append(tbody);
+                    });
+                return;
+            }
+            $tbl.DataTable({
+                destroy: true,
+                ajax: function (data, cb) {
+                    abp.ajax({ url: abp.appPath + 'PhoneBook/ApprovalsData', type: 'GET' })
+                        .done(function (res) { cb({ data: res.data || [] }); });
+                },
+                columns: [
+                    { data: 'id' },
+                    { data: 'personId' },
+                    {
+                        data: 'creationTime',
+                        render: function (v) { return new Date(v).toLocaleString(); }
+                    },
+                    {
+                        data: null, orderable: false,
+                        render: function (row) {
+                            return '<button class="btn btn-sm btn-info view-detail" data-id="' + row.id + '"><i class="fa fa-eye"></i> View</button>';
+                        }
+                    }
+                ],
+                paging: true,
+                searching: false
+            });
+        }
+        // bind inside modal
+        $host.on('shown.bs.modal', function () {
+            initTable();
+        });
+        var currentRequestId = null;
+        // ensure no duplicate handlers when modal is reloaded
+        $host.off('click', '.view-detail');
+        $host.off('click', '#btn-approve');
+        $host.off('click', '#btn-reject');
+        $host.on('click', '.view-detail', function () {
+            currentRequestId = $(this).data('id');
+            $('#btn-approve').data('id', currentRequestId);
+            $('#btn-reject').data('id', currentRequestId);
+            abp.ajax({ url: abp.appPath + 'PhoneBook/ApprovalDetail', type: 'GET', data: { id: currentRequestId } })
+                .done(function (d) {
+                    $('#cur-name').text(d.currentName || '');
+                    $('#prop-name').text(d.proposedName || '');
+                    $('#cur-surname').text(d.currentSurname || '');
+                    $('#prop-surname').text(d.proposedSurname || '');
+                    $('#cur-email').text(d.currentEmail || '');
+                    $('#prop-email').text(d.proposedEmail || '');
+                    $('#reject-reason').val('');
+                    $('#ApprovalDetailModal').modal('show');
+                });
+        });
+        $host.on('click', '#btn-approve', function () {
+            var id = $(this).data('id') || currentRequestId;
+            if (!id) return;
+            abp.ajax({
+                url: abp.appPath + 'PhoneBook/ApproveRequest',
+                type: 'POST',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify({ id: id })
+            })
+                .done(function () {
+                    abp.notify.success('Approved');
+                    $('#ApprovalDetailModal').modal('hide');
+                    $('#ApprovalsModal').modal('hide');
+                    initTable();
+                    if ($.fn && $.fn.DataTable && $('#PeopleTable').length) {
+                        $('#PeopleTable').DataTable().ajax.reload(null, false);
+                    }
+                });
+        });
+        $host.on('click', '#btn-reject', function () {
+            var id = $(this).data('id') || currentRequestId;
+            if (!id) return;
+            var reason = $('#reject-reason').val() || '';
+            abp.ajax({
+                url: abp.appPath + 'PhoneBook/RejectRequest',
+                type: 'POST',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify({ id: id, reason: reason })
+            })
+                .done(function () {
+                    abp.notify.info('Rejected');
+                    $('#ApprovalDetailModal').modal('hide');
+                    $('#ApprovalsModal').modal('hide');
+                    initTable();
+                    if ($.fn && $.fn.DataTable && $('#PeopleTable').length) {
+                        $('#PeopleTable').DataTable().ajax.reload(null, false);
+                    }
+                });
+        });
+    })();
+</script>

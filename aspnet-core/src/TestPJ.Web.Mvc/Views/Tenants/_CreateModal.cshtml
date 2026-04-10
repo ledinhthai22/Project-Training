@@ -1,0 +1,67 @@
+@using Abp.Authorization.Users
+@using Abp.MultiTenancy
+@using TestPJ.MultiTenancy
+@using TestPJ.Web.Models.Common.Modals
+@{
+    Layout = null;
+}
+<div class="modal fade ui-modal" id="TenantCreateModal" tabindex="-1" role="dialog" aria-labelledby="TenantCreateModalLabel" data-bs-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content ui-modal-content">
+            <div class="ui-modal-header">
+                <h5 class="ui-modal-title">
+                    <i class="fa fa-plus-circle me-2 text-primary"></i> @L("CreateNewTenant")
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form name="tenantCreateForm" role="form" class="form-horizontal">
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="mb-3 required">
+                                <label class="ui-filter-label">@L("TenancyName")</label>
+                                <input type="text" name="TenancyName" class="ui-filter-input" required maxlength="@AbpTenantBase.MaxTenancyNameLength" minlength="2" placeholder="Nhập mã định danh (ví dụ: default)...">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3 required">
+                                <label class="ui-filter-label">@L("Name")</label>
+                                <input type="text" name="Name" class="ui-filter-input" required maxlength="@Tenant.MaxNameLength" placeholder="Nhập tên hiển thị...">
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="mb-3 required">
+                                <label class="ui-filter-label">@L("AdminEmailAddress")</label>
+                                <input type="email" name="AdminEmailAddress" class="ui-filter-input" required maxlength="@AbpUserBase.MaxEmailAddressLength" placeholder="admin@example.com">
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label class="ui-filter-label">@L("DatabaseConnectionString") (@L("Optional"))</label>
+                                <input type="text" name="ConnectionString" class="ui-filter-input" maxlength="@AbpTenantBase.MaxConnectionStringLength" placeholder="Nhập chuỗi kết nối DB (nếu có)...">
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check form-switch p-0">
+                                <label class="ui-filter-label mb-2">@L("IsActive")</label>
+                                <div class="d-flex align-items-center">
+                                    <input class="form-check-input ms-0 me-2" type="checkbox" name="IsActive" value="true" id="CreateTenantIsActive" checked style="width: 2.5em; height: 1.25em;" />
+                                    <label class="form-check-label fw-600" for="CreateTenantIsActive">Hoạt động</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 mt-3">
+                            <div class="alert bg-soft-info text-info border-0">
+                                <i class="fa fa-info-circle me-2"></i> @L("DefaultPasswordIs", TestPJ.Authorization.Users.User.DefaultPassword)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ui-modal-footer">
+                    <button type="button" class="ui-btn ui-btn--outline" data-bs-dismiss="modal">@L("Cancel")</button>
+                    <button type="submit" class="ui-btn ui-btn--primary save-button">@L("Save")</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

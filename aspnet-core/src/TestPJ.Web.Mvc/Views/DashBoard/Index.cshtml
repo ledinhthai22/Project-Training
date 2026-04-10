@@ -1,0 +1,116 @@
+@using TestPJ.Web.Startup
+@{
+    ViewBag.CurrentPageName = PageNames.DashBoard;
+}
+
+@section scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="~/view-resources/Views/Dashboard/index.js" asp-append-version="true"></script>
+}
+
+@section styles {
+    <link rel="stylesheet" href="~/css/Dashboard.css" asp-append-version="true" />
+   
+}
+
+<div class="ui-page-wrapper px-4">
+    <div class="ui-page-header">
+        <div class="ui-page-header__left">
+            <h1 class="ui-page-header__title">Dashboard</h1>
+            <p class="ui-page-header__sub">Thống kê và báo cáo hệ thống thư viện</p>
+        </div>
+    </div>
+    <div class="row g-3 mb-4">
+
+        <!-- Tổng sách -->
+        <div class="col-xl-3 col-md-6">
+            <div class="info-box shadow-sm">
+                <span class="info-box-icon bg-primary elevation-1">
+                    <i class="fas fa-book"></i>
+                </span>
+                <div class="info-box-content">
+                    <span class="info-box-text">Total book</span>
+                    <span class="info-box-number" id="total-books">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Đang mượn -->
+        <div class="col-xl-3 col-md-6">
+            <div class="info-box shadow-sm">
+                <span class="info-box-icon bg-warning elevation-1">
+                    <i class="fas fa-book-reader"></i>
+                </span>
+                <div class="info-box-content">
+                    <span class="info-box-text">Total Borrowed</span>
+                    <span class="info-box-number" id="borrowing-books">0</span>
+                </div>
+            </div>
+        </div>
+         <!-- Quá hạn -->
+        <div class="col-xl-3 col-md-6">
+            <div class="info-box shadow-sm">
+                <span class="info-box-icon bg-danger elevation-1">
+                    <i class="fas fa-person-booth"></i>
+                </span>
+                <div class="info-box-content">
+                    <span class="info-box-text">Total Author 23</span>
+                    <span class="info-box-number" id="Total-Author">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="info-box shadow-sm">
+                <span class="info-box-icon bg-success elevation-1">
+                    <i class="fas fa-layer-group"></i>
+                </span>
+                <div class="info-box-content">
+                    <span class="info-box-text">Total Categories</span>
+                    <span class="info-box-number" id="Total-Categories">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row g-4 mx-0">
+        <!-- Chart Sách (Side-by-side) -->
+        <div class="col-xl-4 col-lg-5">
+            <div class="ui-card h-100">
+                <div class="ui-card__header">
+                    <h5 class="ui-card__title">
+                        <i class="fas fa-book me-2"></i>Thống kê sách
+                    </h5>
+                </div>
+                <div class="ui-card__body d-flex align-items-center justify-content-center" style="min-height: 350px;">
+                    <div style="width: 100%; max-width: 300px;">
+                        <canvas id="book-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart Trả sách (Side-by-side) -->
+        <div class="col-xl-8 col-lg-7">
+            <div class="ui-card h-100">
+                <div class="ui-card__header d-flex justify-content-between align-items-center">
+                    <h5 class="ui-card__title">
+                        <i class="fas fa-history me-2"></i>Thống kê trả sách
+                    </h5>
+                    <div class="ui-filter-group">
+                        <div class="btn-group btn-group-sm" role="group" id="period-filters">
+                            <button type="button" class="ui-btn ui-btn-outline ui-btn--sm active" data-period="day">Ngày</button>
+                            <button type="button" class="ui-btn ui-btn-outline ui-btn--sm" data-period="week">Tuần</button>
+                            <button type="button" class="ui-btn ui-btn-outline ui-btn--sm" data-period="month">Tháng</button>
+                            <button type="button" class="ui-btn ui-btn-outline ui-btn--sm" data-period="quarter">Quý</button>
+                            <button type="button" class="ui-btn ui-btn-outline ui-btn--sm" data-period="4months">4 Tháng</button>
+                            <button type="button" class="ui-btn ui-btn-outline ui-btn--sm" data-period="year">Năm</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="ui-card__body" style="min-height: 350px;">
+                    <canvas id="return-chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

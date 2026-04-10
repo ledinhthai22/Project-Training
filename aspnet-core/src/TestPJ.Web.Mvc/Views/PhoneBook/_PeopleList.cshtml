@@ -1,0 +1,78 @@
+@model TestPJ.Web.Models.PhoneBook.IndexViewModel
+@using TestPJ.Authorization
+@using TestPJ
+
+@if (Model.Items != null && Model.Items.Count > 0)
+{
+    foreach (var person in Model.Items)
+    {
+        <div class="card mb-3 list-group-item" data-person-id="@person.Id">
+            <div class="card-body">
+                <h5>
+                    @person.Name @person.Surname
+                    <span class="float-end action-buttons">
+                        <button title="Edit person" class="btn btn-sm btn-info btn-icon-only edit-person-info">
+                            <i class="fa fa-pencil"></i>
+                        </button>
+                        <button title="Toggle phones" class="btn btn-sm btn-success btn-icon-only toggle-phones">
+                            <i class="fa fa-phone"></i>
+                        </button>
+                        @* @if (AbpSession.TenantId.HasValue && PermissionChecker.IsGranted(PermissionNames.Pages_Tenant_PhoneBook_DeletePerson)) *@
+                        @* { *@
+                            <button class="btn btn-sm btn-danger btn-icon-only delete-person" data-person-id="@person.Id">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        @* } *@
+                    </span>
+                </h5>
+                <p>@person.EmailAddress</p>
+
+                <div class="table-phones mt-3">
+                    <table class="table table-bordered">
+                        <thead>
+                        <tr>
+                            <th width="10%"></th>
+                            <th width="20%">Type</th>
+                            <th width="70%">Phone Number</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var phone in person.Phones)
+                        {
+                            @Html.Partial("_PhoneRowInPersonList",
+                                new TestPJ.Web.Models.PhoneBook.PhoneRowInPersonListViewModel(phone))
+                        }
+                        <tr>
+                            <td>
+                                <button class="btn btn-sm btn-success btn-icon-only button-save-phone">
+                                    <i class="fa fa-save"></i>
+                                </button>
+                            </td>
+                            <td>
+                                <select name="Type" class="form-control">
+                                    <option value="0">Mobile</option>
+                                    <option value="1">Home</option>
+                                    <option value="2">Business</option>
+                                </select>
+                            </td>
+                            <td>
+                                <input type="text"
+                                       name="Number"
+                                       class="form-control"
+                                       inputmode="numeric"
+                                       pattern="[0-9]*"
+                                       maxlength="@PhoneConsts.MaxNumberLength"
+                                       placeholder="Max @PhoneConsts.MaxNumberLength chars" />
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+}
+else
+{
+    <div class="alert alert-info">Không có dữ liệu</div>
+}

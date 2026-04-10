@@ -1,0 +1,53 @@
+@using TestPJ.Web.Models.Common.Modals
+@model TestPJ.Web.Models.Roles.RoleListViewModel
+@{
+    Layout = null;
+}
+<div class="modal fade ui-modal" id="RoleCreateModal" tabindex="-1" role="dialog" aria-labelledby="RoleCreateModalLabel" data-bs-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content ui-modal-content">
+            <div class="ui-modal-header">
+                <h5 class="ui-modal-title">
+                    <i class="fa fa-plus-circle me-2 text-primary"></i> @L("CreateNewRole")
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form name="roleCreateForm" role="form" class="form-horizontal">
+                <div class="modal-body">
+                    <div class="mb-3 required">
+                        <label class="ui-filter-label" for="rolename">@L("RoleName")</label>
+                        <input id="rolename" type="text" name="Name" class="ui-filter-input" required maxlength="32" minlength="2" placeholder="Nhập tên vai trò (ví dụ: Admin)...">
+                    </div>
+                    <div class="mb-3 required">
+                        <label class="ui-filter-label" for="displayname">@L("DisplayName")</label>
+                        <input id="displayname" type="text" name="DisplayName" class="ui-filter-input" required maxlength="32" minlength="2" placeholder="Nhập tên hiển thị...">
+                    </div>
+                    <div class="mb-3">
+                        <label class="ui-filter-label" for="role-description">@L("RoleDescription")</label>
+                        <textarea id="role-description" name="Description" class="ui-filter-input" rows="2" placeholder="Nhập mô tả vai trò..."></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="ui-filter-label mb-2">@L("Permissions")</label>
+                        <div class="p-3 border rounded bg-light">
+                            <div class="row g-2">
+                                @foreach (var permission in Model.Permissions)
+                                {
+                                    <div class="col-md-6">
+                                        <div class="form-check ui-checkbox-wrapper">
+                                            <input class="form-check-input" type="checkbox" name="permission" value="@permission.Name" id="permission-@permission.Name" checked="checked" />
+                                            <label class="form-check-label ms-2" for="permission-@permission.Name">@permission.DisplayName</label>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ui-modal-footer">
+                    <button type="button" class="ui-btn ui-btn--outline" data-bs-dismiss="modal">@L("Cancel")</button>
+                    <button type="submit" class="ui-btn ui-btn--primary save-button">@L("Save")</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

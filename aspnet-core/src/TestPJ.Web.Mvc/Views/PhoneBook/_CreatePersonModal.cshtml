@@ -1,0 +1,54 @@
+@using TestPJ
+@using TestPJ.Entities
+@using TestPJ.Web.Models.Common.Modals
+
+<div class="ui-modal-header">
+    <h5 class="ui-modal-title">
+        <i class="fa fa-user-plus me-2 text-primary"></i> @L("CreateNewPerson")
+    </h5>
+</div>
+
+<div class="modal-body">
+    <form id="CreatePersonForm" name="createPersonForm" role="form" novalidate class="form-validation">
+        <div class="mb-3">
+            <label class="ui-filter-label">@L("Surname")</label>
+            <input class="ui-filter-input"
+                   type="text"
+                   name="Surname"
+                   required
+                   maxlength="@PersonConsts.MaxSurnameLength"
+                   placeholder="Nhập họ...">
+        </div>
+
+        <div class="mb-3">
+            <label class="ui-filter-label">@L("Name")</label>
+            <input class="ui-filter-input"
+                   type="text"
+                   name="Name"
+                   required
+                   maxlength="@PersonConsts.MaxNameLength"
+                   placeholder="Nhập tên...">
+        </div>
+
+        <div class="mb-3">
+            <label class="ui-filter-label">@L("EmailAddress")</label>
+            <input class="ui-filter-input"
+                   type="email"
+                   name="EmailAddress"
+                   maxlength="@PersonConsts.MaxEmailAddressLength"
+                   placeholder="example@gmail.com">
+        </div>
+        <div class="mb-3">
+            <label class="ui-filter-label">@L("Số Dư")</label>
+            <input class="ui-filter-input"
+                   type="number"
+                   name="Balance"
+                   step="0.01"
+                   placeholder="Nhập số dư...">
+        </div>
+        <div class="ui-modal-footer mt-4">
+            <button type="button" class="ui-btn ui-btn--outline close-button" data-bs-dismiss="modal">@L("Cancel")</button>
+            <button type="button" class="ui-btn ui-btn--primary save-button">@L("Save")</button>
+        </div>
+    </form>
+</div>

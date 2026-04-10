@@ -1,0 +1,136 @@
+@model TestPJ.Web.Models.BorrowBook.IndexViewModel
+@using TestPJ.Authorization
+@using TestPJ.Web.Startup
+@using TestPJ.BorrowBook
+@using Abp.Authorization
+@{
+    ViewBag.CurrentPageName = PageNames.Borrowbooks;
+}
+
+<div class="ui-page-wrapper">
+    <div class="ui-page-header">
+        <div class="ui-page-header__left">
+            <h1 class="ui-page-header__title">Borrow Books</h1>
+            <p class="ui-page-header__sub">Quản lý yêu cầu mượn và trả sách</p>
+        </div>
+        <div class="ui-page-header__actions">
+            @* @if (IsGranted(PermissionNames.Pages_Borrowbooks_Approval))
+            { *@
+                <a href="@Url.Action("ApprovalRequests")" class="ui-btn ui-btn--outline ui-btn--sm">
+                    Approval request
+                </a>
+                <a href="@Url.Action("History")" class="ui-btn ui-btn--outline ui-btn--sm">
+                    History
+                </a>
+            @* } *@
+        </div>
+    </div>
+
+    <div class="ui-card">
+        <div class="ui-card__body">
+            <!-- Filter Box -->
+            <div class="ui-filter-box">
+                <div class="row g-3 align-items-end">
+                    <div class="col-xl-2 col-lg-3 col-md-6">
+                        <label class="ui-filter-label">Tên sách</label>
+                        <input type="text" class="ui-filter-input" id="filterBookName" placeholder="Tìm tên sách...">
+                    </div>
+                    <div class="col-xl-2 col-lg-3 col-md-6">
+                        <label class="ui-filter-label">Tác giả</label>
+                        <input type="text" class="ui-filter-input" id="filterAuthor" placeholder="Tìm tác giả...">
+                    </div>
+                    <div class="col-xl-2 col-lg-3 col-md-6">
+                        <label class="ui-filter-label">Thể loại</label>
+                        <input type="text" class="ui-filter-input" id="filterCategory" placeholder="Tìm thể loại...">
+                    </div>
+                    <div class="col-xl-2 col-lg-3 col-md-6">
+                        <label class="ui-filter-label">Phiên bản</label>
+                        <select class="ui-filter-input" id="filterVersion">
+                            <option value="">Tất cả</option>
+                            <option value="true">Soft (Điện tử)</option>
+                            <option value="false">Hard (In)</option>
+                        </select>
+                    </div>
+                    <div class="col-xl-2 col-lg-3 col-md-6">
+                        <label class="ui-filter-label">Trạng thái</label>
+                        <select class="ui-filter-input" id="filterStatus">
+                            <option value="">Tất cả</option>
+                            <option value="true">Đã trả</option>
+                            <option value="false">Chưa trả</option>
+                        </select>
+                    </div>
+                    <div class="col-xl-2 col-lg-3 col-md-6">
+                        <div class="d-flex gap-2">
+                            <button type="button" class="ui-btn ui-btn--primary w-100" id="btnApplyFilter">Áp dụng</button>
+                            <button type="button" class="ui-btn ui-btn--outline" id="btnClearFilter" title="Xóa lọc">Clear</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Toolbar -->
+            <div class="d-flex flex-wrap gap-3 mb-4 justify-content-between align-items-center">
+                <div class="d-flex gap-3">
+                    <button class="ui-btn ui-btn--primary btn-add-borrow">Create</button>
+                    <button class="ui-btn ui-btn--success btn-import">Import</button>
+                    <button class="ui-btn ui-btn--warning btn-export">Export</button>
+                    <button class="ui-btn ui-btn--danger ui-btn--sm btn-send-overdue" style="display:none;">Send overdue mail</button>
+                </div>
+                <div class="d-flex gap-3">
+                    @* @if (IsGranted(PermissionNames.Pages_Borrowbooks_Approval)) *@
+                    
+                        <button class="ui-btn ui-btn--success ui-btn--sm btn-mark-returned-selected" style="display:none;">Mark as paid</button>
+                        <button class="ui-btn ui-btn--danger ui-btn--sm btn-delete-selected">Delete selected</button>
+                    
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive">
+                <table class="ui-table" id="BorrowTable">
+                    <thead>
+                        <tr>
+                            <th style="width:40px"><input type="checkbox" id="select-all" /></th>
+                            <th>@L("BookName")</th>
+                            <th>@L("Author")</th>
+                            <th>@L("Category")</th>
+                            <th class="text-center">@L("Version")</th>
+                            <th class="text-center">@L("Quanlity")</th>
+                            <th class="text-center">@L("BorrowDate")</th>
+                            <th class="text-center">@L("DueDate")</th>
+                            <th class="text-center">@L("ReturnDate")</th>
+                            <th class="text-center">Overdue</th>
+                            <th>@L("BorrowName")</th>
+                            <th class="text-center">@L("Status")</th>
+                            <th class="text-center">@L("RequestStatus")</th>
+                            <th class="text-center">@L("Actions")</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="CreateBorrowModal" tabindex="-1" role="dialog" data-bs-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content"></div>
+    </div>
+</div>
+
+<div class="modal fade" id="EditBorrowModal" tabindex="-1" role="dialog" data-bs-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content"></div>
+    </div>
+</div>
+
+<input type="file" id="importFile" accept=".xlsx,.xls" style="display:none;">
+
+@section styles {
+    <link rel="stylesheet" href="~/css/common-ui.css" asp-append-version="true" />
+}
+
+@section scripts {
+    <script src="~/view-resources/Views/Borrowbooks/Index.js" asp-append-version="true"></script>
+}

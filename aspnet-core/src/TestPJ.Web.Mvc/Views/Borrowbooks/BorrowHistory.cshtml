@@ -1,0 +1,146 @@
+@model TestPJ.Web.Models.BorrowBook.IndexViewModel
+@using TestPJ.Web.Startup
+@{
+    ViewBag.CurrentPageName = PageNames.Borrowbooks;
+}
+
+<div class="ui-page-wrapper">
+    <div class="ui-page-header">
+        <div class="ui-page-header__left">
+            <h1 class="ui-page-header__title">Borrow History</h1>
+            <p class="ui-page-header__sub">Lịch sử các hoạt động mượn và trả sách trong hệ thống</p>
+        </div>
+        <div class="ui-page-header__actions">
+            <a href="@Url.Action("Index")" class="ui-btn ui-btn--outline ui-btn--sm">
+                <i class="fa fa-arrow-left me-1"></i> Quay lại
+            </a>
+        </div>
+    </div>
+
+    <div class="ui-card">
+        <div class="ui-card__body">
+            <!-- Enhanced Filter Bar -->
+            <div class="d-flex flex-wrap gap-3 mb-4 align-items-end">
+                @* <div class="flex-grow-1">
+                    <label class="form-label small text-muted mb-1 d-block">Tìm kiếm</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa fa-search text-muted"></i>
+                        </span>
+                        <input type="text" id="log-filter" class="form-control ui-filter-input" placeholder="Tên sách, người dùng, ID...">
+                    </div>
+                </div>
+                <div style="min-width: 200px;">
+                    <label class="form-label small text-muted mb-1 d-block">Trạng thái</label>
+                    <select id="status-filter" class="form-select">
+                        <option value="">Tất cả</option>
+                        <option value="borrowed">Đã mượn</option>
+                        <option value="returned">Đã trả</option>
+                        <option value="overdue">Quá hạn</option>
+                    </select>
+                </div>
+                <div style="min-width: 220px;">
+                    <label class="form-label small text-muted mb-1 d-block">Từ ngày</label>
+                    <input type="date" id="date-from" class="form-control">
+                </div>
+                <button class="ui-btn ui-btn--primary mt-auto" id="btn-search">
+                    <i class="fa fa-filter me-1"></i> Áp dụng
+                </button>
+                <button class="ui-btn ui-btn--outline-secondary mt-auto btn-clear" id="btn-clear">
+                    <i class="fa fa-times me-1"></i> Xóa
+                </button> *@
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive">
+                <table class="ui-table table-hover" id="BorrowHistoryTable">
+                    <thead>
+                        <tr>
+                            <th data-label="Thời gian" style="width: 160px;">
+                                Thời gian <i class="fa fa-sort ms-1 text-muted"></i>
+                            </th>
+                            <th data-label="Người dùng" style="width: 160px;">
+                                Người thực hiện <i class="fa fa-sort ms-1 text-muted"></i>
+                            </th>
+                            <th data-label="Hành động" style="width: 120px;">
+                                Hành động <i class="fa fa-sort ms-1 text-muted"></i>
+                            </th>
+                            <th data-label="Loại" style="width: 100px;">
+                                Loại
+                            </th>
+                            <th data-label="Sách">
+                                Tên sách <i class="fa fa-sort ms-1 text-muted"></i>
+                            </th>
+                            <th data-label="Req ID" style="width: 100px;">
+                                Yêu cầu ID
+                            </th>
+                            <th data-label="Mã mượn" style="width: 100px;">
+                                Mã mượn
+                            </th>
+                            <th data-label="Chi tiết">
+                                Dữ liệu chi tiết <i class="fa fa-expand ms-1 text-muted" title="Click để xem chi tiết"></i>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Skeleton Loading -->
+                        <tr class="skeleton-row">
+                            <td><div class="skeleton h-12"></div></td>
+                            <td><div class="skeleton h-12 w-75"></div></td>
+                            <td><div class="skeleton h-12 w-50"></div></td>
+                            <td><div class="skeleton h-12 w-60"></div></td>
+                            <td><div class="skeleton h-12 w-90"></div></td>
+                            <td><div class="skeleton h-12 w-40"></div></td>
+                            <td><div class="skeleton h-12 w-50"></div></td>
+                            <td><div class="skeleton h-12 w-80"></div></td>
+                        </tr>
+                        <tr class="skeleton-row">
+                            <td><div class="skeleton h-12"></div></td>
+                            <td><div class="skeleton h-12 w-80"></div></td>
+                            <td><div class="skeleton h-12 w-60"></div></td>
+                            <td><div class="skeleton h-12 w-50"></div></td>
+                            <td><div class="skeleton h-12 w-85"></div></td>
+                            <td><div class="skeleton h-12 w-40"></div></td>
+                            <td><div class="skeleton h-12 w-50"></div></td>
+                            <td><div class="skeleton h-12 w-70"></div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section styles {
+    <link rel="stylesheet" href="~/css/common-ui.css" asp-append-version="true" />
+
+    <style>
+        .log-data-cell {
+            max-width: 250px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: var(--dark-color);
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .log-data-cell:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+        .expandable-detail {
+            display: none;
+            background: var(--light-color);
+            padding: 1rem;
+            margin-top: 0.5rem;
+            border-radius: var(--radius);
+            border-left: 4px solid var(--primary-color);
+        }
+    </style>
+}
+
+@section Scripts {
+    <script src="~/view-resources/Views/Borrowbooks/BorrowHistory.js" asp-append-version="true"></script>
+}

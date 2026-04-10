@@ -1,0 +1,46 @@
+@using TestPJ
+@model TestPJ.Web.Models.PhoneBook.PersonPhonesViewModel
+
+<div class="phones-container" data-person-id="@Model.PersonId">
+    <div class="table-phones mt-3" style="display:block">
+        <table class="table table-bordered">
+            <thead>
+            <tr>
+                <th width="10%"></th>
+                <th width="20%">Type</th>
+                <th width="70%">Phone Number</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var phone in Model.Phones)
+            {
+                @Html.Partial("_PhoneRowInPersonList",
+                    new TestPJ.Web.Models.PhoneBook.PhoneRowInPersonListViewModel(phone))
+            }
+            <tr>
+                <td>
+                    <button class="btn btn-sm btn-success btn-icon-only button-save-phone">
+                        <i class="fa fa-save"></i>
+                    </button>
+                </td>
+                <td>
+                    <select name="Type" class="form-control">
+                        <option value="0">Mobile</option>
+                        <option value="1">Home</option>
+                        <option value="2">Business</option>
+                    </select>
+                </td>
+                <td>
+                    <input type="text"
+                           name="Number"
+                           class="form-control"
+                           inputmode="numeric"
+                           pattern="[0-9]*"
+                           maxlength="@PhoneConsts.MaxNumberLength"
+                           placeholder="Max @PhoneConsts.MaxNumberLength chars" />
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

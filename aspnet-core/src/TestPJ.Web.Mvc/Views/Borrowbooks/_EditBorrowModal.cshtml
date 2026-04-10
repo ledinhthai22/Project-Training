@@ -1,0 +1,124 @@
+@using TestPJ
+@using TestPJ.Entities
+@using TestPJ.Web.Models.Common.Modals
+@model TestPJ.BorrowBook.BorrowBookListDto
+
+<div class="ui-modal-header">
+    <h5 class="ui-modal-title">
+        <i class="fa fa-edit me-2 text-warning"></i> @L("EditBorrowBook")
+    </h5>
+</div>
+
+<div class="modal-body">
+    <form id="EditBorrowForm" name="EditBorrowForm" role="form" novalidate class="form-validation">
+        <input type="hidden" name="Id" value="@Model.Id" />
+        <input type="hidden" name="BookId" id="EditBookId" value="@Model.BookId" />
+        <input type="hidden" name="BorrowerId" id="EditBorrowerId" value="@Model.UserId" />
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="ui-filter-label">@L("Book")</label>
+                    <input class="ui-filter-input bg-light" type="text" name="BookName" value="@Model.BookName" readonly />
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="ui-filter-label">@L("BorrowName") (@L("Person"))</label>
+                    <input class="ui-filter-input bg-light" type="text" name="BorrowName" value="@Model.BorrowName" readonly />
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="ui-filter-label">@L("Category")</label>
+                    <input class="ui-filter-input bg-light" type="text" name="Category" value="@Model.Category" readonly />
+                    @if (!string.IsNullOrEmpty(Model.OriginalCategoryName))
+                    {
+                        <div class="mt-1"><span class="badge bg-soft-secondary text-secondary">@L("Original"): @Model.OriginalCategoryName</span></div>
+                    }
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="ui-filter-label">@L("Author")</label>
+                    <input class="ui-filter-input bg-light" type="text" name="Author" value="@Model.Author" readonly />
+                    @if (!string.IsNullOrEmpty(Model.OriginalAuthorName))
+                    {
+                        <div class="mt-1">
+                            <span class="badge bg-soft-secondary text-secondary">
+                                @L("Original"): @Model.OriginalAuthorName 
+                                (@Model.OriginalAuthorAge, @(Model.OriginalAuthorSex == true ? "Nam" : "Nữ"), @Model.OriginalAuthorAddress)
+                            </span>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="mb-3">
+                    <label class="ui-filter-label">@L("BorrowDate")</label>
+                    <input class="ui-filter-input bg-light" type="date" name="BorrowDate" value="@Model.BorrowDate.ToString("yyyy-MM-dd")" readonly />
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="mb-3">
+                    <label class="ui-filter-label">@L("ReturnDate")</label>
+                    <input class="ui-filter-input bg-light" type="date" name="ReturnDate" value="@(Model.ReturnDate.HasValue? Model.ReturnDate.Value.ToString("yyyy-MM-dd") : "")" readonly />
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="mb-3">
+                    <label class="ui-filter-label">@L("DueDate")</label>
+                    <input class="ui-filter-input" type="date" name="DueDate" value="@Model.DueDate.Value.ToString("yyyy-MM-dd")" required />
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="ui-filter-label">@L("Quanlity")</label>
+                    <input class="ui-filter-input" type="number" name="Quanlity" value="@Model.Quanlity" min="1" required />
+                </div>
+            </div>
+
+            <div class="col-md-6 d-flex align-items-end">
+                <div class="mb-3 w-100">
+                    <div class="form-check form-switch p-0" style="min-height: auto;">
+                        <label class="ui-filter-label mb-2">Trạng thái hoàn trả</label>
+                        <div class="d-flex align-items-center">
+                            <input class="form-check-input ms-0 me-2" type="checkbox" name="Status" id="statusCheckbox" value="true" @(Model.Status ? "checked" : "") style="width: 2.5em; height: 1.25em; cursor: pointer; margin-right:20px;" />
+                            <label class="form-check-label fw-600 text-dark" for="statusCheckbox" style="cursor: pointer;">
+                                @(Model.Status ? "Đã trả sách" : "Chưa trả sách")
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="mb-3">
+                    <label class="ui-filter-label d-block">@L("Version")</label>
+                    <div class="d-flex gap-4 mt-2">
+                        <div class="form-check ui-checkbox-wrapper">
+                            <input class="form-check-input" type="radio" name="Version" id="versionSoft" value="true" @(Model.Version ? "checked" : "") />
+                            <label class="form-check-label ms-2" for="versionSoft">Soft (Điện tử)</label>
+                        </div>
+                        <div class="form-check ui-checkbox-wrapper">
+                            <input class="form-check-input" type="radio" name="Version" id="versionHard" value="false" @(!Model.Version ? "checked" : "") />
+                            <label class="form-check-label ms-2" for="versionHard">Hard (Sách in)</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ui-modal-footer mt-4">
+            <button type="button" class="ui-btn ui-btn--outline close-button" data-bs-dismiss="modal">@L("Cancel")</button>
+            <button type="button" class="ui-btn ui-btn--primary save-button">@L("Save")</button>
+        </div>
+    </form>
+</div>

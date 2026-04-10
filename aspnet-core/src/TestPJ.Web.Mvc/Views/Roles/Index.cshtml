@@ -1,0 +1,65 @@
+@using TestPJ.Web.Startup
+@model TestPJ.Web.Models.Roles.RoleListViewModel
+@{
+    ViewBag.Title = L("Roles");
+    ViewBag.CurrentPageName = PageNames.Roles;
+}
+@section scripts
+{
+    <environment names="Development">
+        <script src="~/view-resources/Views/Roles/Index.js" asp-append-version="true"></script>
+    </environment>
+
+    <environment names="Staging,Production">
+        <script src="~/view-resources/Views/Roles/Index.min.js" asp-append-version="true"></script>
+    </environment>
+}
+@section styles {
+    <link rel="stylesheet" href="~/css/common-ui.css" asp-append-version="true" />
+}
+<div class="ui-page-wrapper">
+    <div class="ui-page-header">
+        <div class="ui-page-header__left">
+            <h1 class="ui-page-header__title">@L("Roles")</h1>
+            <p class="ui-page-header__sub">Quản lý vai trò và phân quyền trong hệ thống</p>
+        </div>
+        <div class="ui-page-header__actions">
+            <button class="ui-btn ui-btn--primary" data-bs-toggle="modal" data-bs-target="#RoleCreateModal">
+                <i class="fa fa-plus-circle me-1"></i> @L("Create")
+            </button>
+        </div>
+    </div>
+
+    <div class="ui-card">
+        <div class="ui-card__body">
+            <!-- Advanced Search -->
+            <div class="mb-4">
+                @await Html.PartialAsync("~/Views/Roles/Index.AdvancedSearch.cshtml")
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive">
+                <table id="RolesTable" class="ui-table table-hover">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;"></th>
+                            <th>@L("RoleName")</th>
+                            <th>@L("DisplayName")</th>
+                            <th style="width: 150px" class="text-center">@L("Actions")</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("~/Views/Roles/_CreateModal.cshtml", Model)
+
+<div class="modal fade" id="RoleEditModal" tabindex="-1" role="dialog" aria-labelledby="RoleEditModalLabel" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+        </div>
+    </div>
+</div>

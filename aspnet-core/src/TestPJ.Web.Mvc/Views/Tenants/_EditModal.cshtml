@@ -1,0 +1,50 @@
+@using TestPJ.MultiTenancy.Dto
+@using TestPJ.Web.Models.Common.Modals
+@model TenantDto
+@{
+    Layout = null;
+}
+<div class="ui-modal-header">
+    <h5 class="ui-modal-title">
+        <i class="fa fa-edit me-2 text-warning"></i> @L("EditTenant")
+    </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<form name="TenantEditForm" role="form" class="form-horizontal">
+    <input type="hidden" name="Id" value="@Model.Id" />
+    <div class="modal-body">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="mb-3 required">
+                    <label class="ui-filter-label" for="tenancy-name">@L("TenancyName")</label>
+                    <input id="tenancy-name" class="ui-filter-input" type="text" name="TenancyName" value="@Model.TenancyName" required maxlength="64" minlength="2">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="mb-3 required">
+                    <label class="ui-filter-label" for="name">@L("Name")</label>
+                    <input id="name" class="ui-filter-input" type="text" name="Name" value="@Model.Name" required maxlength="128">
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="mb-3">
+                    <label class="ui-filter-label">@L("IsActive")</label>
+                    <div class="form-check form-switch mt-2">
+                        <input class="form-check-input" type="checkbox" name="IsActive" id="isactive" value="true" @(Model.IsActive ? "checked" : "") />
+                        <label class="form-check-label ms-2 fw-600" for="isactive">Kích hoạt tenant</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ui-modal-footer mt-4">
+        <button type="button" class="ui-btn ui-btn--outline close-button" data-bs-dismiss="modal">@L("Cancel")</button>
+        <button type="submit" class="ui-btn ui-btn--primary save-button">@L("Save")</button>
+    </div>
+</form>
+
+<script src="~/view-resources/Views/Tenants/_EditModal.js" asp-append-version="true"></script>
+
+@section styles {
+    <link rel="stylesheet" href="~/css/borrow-ui.css" asp-append-version="true" />
+}

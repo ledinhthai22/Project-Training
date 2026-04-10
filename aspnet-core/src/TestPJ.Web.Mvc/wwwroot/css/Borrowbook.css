@@ -1,0 +1,355 @@
+/* =============================================
+    BORROW BOOK — Library Editorial Theme
+    Font: Playfair Display + DM Sans
+    Palette: Navy, Warm Gold, Ivory, Slate
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+    --navy: #1a2540;
+    --navy-light: #243055;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --ivory: #f9f7f2;
+    --slate: #5a6580;
+    --slate-light: #e4e8f0;
+    --danger: #c0392b;
+    --success: #1e7e5e;
+    --white: #ffffff;
+    --shadow-sm: 0 2px 8px rgba(26, 37, 64, .08);
+    --shadow-md: 0 6px 24px rgba(26, 37, 64, .12);
+    --radius: 12px;
+    --transition: 0.25s ease;
+}
+
+/* --- Page Wrapper --- */
+.kt-content {
+    background: var(--ivory);
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* --- Main Card --- */
+.card.shadow-sm {
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md) !important;
+}
+
+/* --- Filter Wrapper --- */
+.filter-wrapper {
+    background: #fdfcf9;
+    /* Slightly warmer than ivory */
+    border-radius: var(--radius);
+    padding: 24px;
+    border: 1px solid var(--slate-light);
+}
+
+.filter-icon {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--navy), var(--slate));
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.filter-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.2px;
+}
+
+.filter-badge {
+    background: var(--gold) !important;
+    color: var(--navy) !important;
+    font-weight: 600;
+}
+
+/* --- Form Elements --- */
+.filter-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--slate);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.filter-label i {
+    color: var(--gold);
+    font-size: 0.85rem;
+}
+
+.filter-input {
+    height: 42px;
+    border: 1.5px solid var(--slate-light) !important;
+    border-radius: 8px !important;
+    font-size: 0.88rem;
+    color: var(--navy);
+    padding: 0 14px;
+    transition: all var(--transition);
+}
+
+.filter-input:focus {
+    border-color: var(--gold) !important;
+    box-shadow: 0 0 0 4px rgba(201, 168, 76, 0.12) !important;
+    background-color: var(--white);
+}
+
+.btn {
+
+    margin: 2px;
+}
+
+.btn-apply {
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    height: 42px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    border-radius: 8px;
+    transition: all var(--transition);
+}
+
+.btn-apply:hover {
+    background: var(--navy-light);
+    color: var(--gold-light);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(26, 37, 64, 0.2);
+}
+
+.btn-clear {
+    width: 42px;
+    height: 42px;
+    background: var(--white);
+    border: 1.5px solid var(--slate-light);
+    color: var(--slate);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition);
+}
+
+.btn-clear:hover {
+    border-color: var(--danger);
+    color: var(--danger);
+    background: rgba(192, 57, 43, 0.05);
+}
+
+/* Action Toolbar Buttons */
+.btn-primary {
+    background-color: var(--navy) !important;
+    border: none;
+}
+
+.btn-success {
+    background-color: var(--success) !important;
+    border: none;
+}
+
+.btn-warning {
+    background-color: var(--gold) !important;
+    border: none;
+}
+
+.btn-danger {
+    background-color: transparent !important;
+    border: 1.5px solid var(--danger) !important;
+    color: var(--danger) !important;
+}
+
+.btn-danger:hover {
+    background-color: var(--danger) !important;
+    color: var(--white) !important;
+}
+
+
+.table-custom {
+    border: 1px solid var(--slate-light);
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table-custom thead {
+    background: var(--navy);
+}
+
+.table-custom th {
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 12px 14px !important;
+    border: none !important;
+    text-align: center;
+}
+
+.table-custom td {
+    padding: 12px 14px !important;
+    vertical-align: middle;
+    font-size: 0.5rem;
+    border-bottom: 1px solid var(--slate-light);
+    color: var(--navy);
+    text-align: left;
+}
+
+.table-custom tbody tr:nth-child(even) {
+    background-color: #fcfdfd;
+}
+
+.table-custom tbody tr:hover {
+    background-color: #f1f4f9 !important;
+}
+
+
+.table-custom tbody td.row-overdue {
+    background-color: rgba(192, 57, 43, 0.10) !important;
+}
+
+.table-custom tbody td.row-overdue td {
+    color: #662222;
+}
+
+.form-check-input:checked {
+    background-color: var(--gold);
+    border-color: var(--gold);
+}
+
+/* --- Responsive fixes --- */
+@media (max-width: 991.98px) {
+    .action-right {
+        margin-top: 10px;
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .card-body {
+        padding: 20px;
+    }
+
+    .filter-wrapper {
+        padding: 15px;
+    }
+}
+
+/* DataTables header defaults */
+.table thead th {
+    vertical-align: middle;
+}
+
+/* Text overflow handling */
+.text-ellipsis {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#BorrowTable .col-version,
+#BorrowTable .col-qty,
+#BorrowTable .col-date,
+#BorrowTable .col-overdue,
+#BorrowTable .col-status,
+#BorrowTable .col-request,
+#BorrowTable .col-actions {
+    text-align: center;
+}
+
+#BorrowTable .col-book,
+#BorrowTable .col-author,
+#BorrowTable .col-category,
+#BorrowTable .col-borrower {
+    text-align: left;
+}
+
+.badge.bg-danger {
+    background-color: var(--danger) !important;
+}
+
+.badge.bg-success {
+    background-color: #16a34a !important;
+}
+
+.badge.bg-secondary {
+    background-color: #64748b !important;
+}
+
+/* ---------- Modal Styling (BorrowBooks quick add) ---------- */
+.modal-content {
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--navy), var(--slate));
+    color: var(--white);
+    border: none;
+    padding: 0.75rem 1rem;
+}
+
+.modal-header .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+}
+
+.modal-header .btn-close {
+    filter: invert(1);
+    opacity: 0.8;
+}
+
+.modal-header .btn-close:hover {
+    opacity: 1;
+}
+
+.modal-body .form-label {
+    font-weight: 600;
+    color: var(--slate);
+}
+
+.modal-body .form-control, .modal-body .form-select {
+    border-radius: 8px;
+    border: 1.5px solid var(--slate-light);
+}
+
+.modal-body .form-control:focus, .modal-body .form-select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px rgba(201, 168, 76, 0.12);
+}
+
+.modal-footer {
+    border: none;
+    padding: 0.75rem 1rem 1rem;
+}
+
+.modal-footer .btn-primary {
+    background-color: var(--navy) !important;
+    border: none;
+}
+
+.modal-footer .btn-secondary {
+    border: 1.5px solid var(--slate-light);
+    background: #fff;
+    color: var(--slate);
+}
+
+.modal-footer .btn-secondary:hover {
+    border-color: var(--slate);
+}

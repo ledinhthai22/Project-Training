@@ -1,0 +1,154 @@
+@model IEnumerable<TestPJ.BorrowBook.BorrowApprovalRequestDto>
+
+@if (Model != null && Model.Any())
+{
+	<div class="table-responsive">
+		<table class="ui-table table-hover" id="ApprovalTable">
+			<thead>
+				<tr>
+					<th style="width: 150px;">Loại yêu cầu</th>
+					<th>Tên sách</th>
+					<th style="width: 180px;">Ngày tạo</th>
+					<th style="width: 150px;">Trạng thái</th>
+					<th style="width: 150px;">Chi tiết thay đổi</th>
+					<th style="width: 120px;" class="text-center">Thao tác</th>
+				</tr>
+			</thead>
+			<tbody>
+				@foreach (var item in Model)
+				{
+					<tr data-request-id="@item.Id">
+						<td data-label="Loại yêu cầu">
+							@if (item.RequestType == TestPJ.Entities.ApprovalRequestType.Create)
+							{
+								<span class="badge bg-soft-primary" title="Yêu cầu tạo mới sách"><i class="fa fa-plus-circle me-1"></i>Tạo mới</span>
+							}
+							else if (item.RequestType == TestPJ.Entities.ApprovalRequestType.Delete)
+							{
+								<span class="badge bg-soft-danger" title="Yêu cầu xóa sách"><i class="fa fa-trash-alt me-1"></i>Xóa</span>
+							}
+							else if (item.RequestType == TestPJ.Entities.ApprovalRequestType.Update)
+							{
+								<span class="badge bg-soft-warning" title="Yêu cầu cập nhật thông tin sách"><i class="fa fa-edit me-1"></i>Cập nhật</span>
+							}
+							else
+							{
+								<span class="badge bg-soft-secondary" title="Loại yêu cầu khác">Khác</span>
+							}
+						</td>
+						<td data-label="Tên sách"><span class="fw-600">@item.BookName</span></td>
+						<td data-label="Ngày tạo">
+							<div class="text-dark">@item.CreationTime.ToString("dd/MM/yyyy")</div>
+							<div class="small text-muted">@item.CreationTime.ToString("HH:mm")</div>
+						</td>
+						<td data-label="Trạng thái">
+							@if (item.Status == TestPJ.Entities.ApprovalStatus.Pending)
+							{
+								<span class="badge bg-soft-info" title="Đang chờ phê duyệt"><i class="fa fa-clock me-1"></i>Chờ duyệt</span>
+							}
+							else if (item.Status == TestPJ.Entities.ApprovalStatus.Approved)
+							{
+								<span class="badge bg-soft-success" title="Đã được phê duyệt">Đã duyệt</span>
+							}
+							else
+							{
+								<span class="badge bg-soft-secondary" title="Bị từ chối">Từ chối</span>
+							}
+						</td>
+						<td data-label="Chi tiết thay đổi">
+							@if (item.RequestType == TestPJ.Entities.ApprovalRequestType.Update && !string.IsNullOrEmpty(item.OldData) && !string.IsNullOrEmpty(item.NewData))
+							{
+								<button class="ui-btn ui-btn--sm ui-btn--outline-primary btn-show-changes"
+										data-old-data="@Uri.EscapeDataString(item.OldData)"
+										data-new-data="@Uri.EscapeDataString(item.NewData)">
+									<i class="fa fa-eye me-1"></i> Xem thay đổi
+								</button>
+							}
+							else if (item.RequestType == TestPJ.Entities.ApprovalRequestType.Create && !string.IsNullOrEmpty(item.NewData))
+							{
+								<button class="ui-btn ui-btn--sm ui-btn--outline-primary btn-show-changes"
+										data-new-data="@Uri.EscapeDataString(item.NewData)">
+									<i class="fa fa-eye me-1"></i> Xem dữ liệu
+								</button>
+							}
+							else
+							{
+								<span class="text-muted small">Không có</span>
+							}
+						</td>
+						<td data-label="Thao tác" class="text-center">
+							@if (item.Status == TestPJ.Entities.ApprovalStatus.Pending)
+							{
+								<div class="d-flex gap-2 justify-content-center">
+									<button class="ui-btn ui-btn--success ui-btn-icon-circle btn-approve loading" title="Phê duyệt ngay" data-request-id="@item.Id">
+										<i class="fa fa-check"></i>
+									</button>
+									<button class="ui-btn ui-btn--danger ui-btn-icon-circle btn-reject loading" title="Từ chối" data-request-id="@item.Id">
+										<i class="fa fa-times"></i>
+									</button>
+								</div>
+							}
+							else
+							{
+								<span class="text-muted small">Đã xử lý</span>
+							}
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+}
+else
+{
+
+	<div class="empty-state">
+		<i class="fa fa-clipboard-list fa-4x mb-4 text-muted"></i>
+		<h5 class="mb-2">Chưa có yêu cầu phê duyệt</h5>
+		<p class="mb-0">Danh sách sẽ xuất hiện khi có yêu cầu mượn/trả sách cần duyệt.</p>
+	</div>
+}
+
+<!-- Modal for showing changes -->
+<div class="modal fade ui-modal" id="ChangesModal" tabindex="-1" role="dialog" aria-labelledby="ChangesModalLabel" data-bs-backdrop="static">
+	<div class="modal-dialog modal-lg" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">
+					<i class="fa fa-file-diff text-info me-2"></i>
+					Chi tiết thay đổi dữ liệu
+				</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				<div id="changesContent" class="ui-changes-container">
+					<div class="skeleton table-skeleton d-block mb-3" style="height: 200px;"></div>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="ui-btn ui-btn--secondary" data-bs-dismiss="modal">
+					<i class="fa fa-times me-1"></i> Đóng
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section styles {
+	<link rel="stylesheet" href="~/css/borrow-ui.css" asp-append-version="true" />
+	<style>
+		tr[data-request-id] td:first-child[data-label="Loại yêu cầu"] {
+			font-weight: 600;
+		}
+
+		.btn-approve:hover {
+			background-color: var(--success-color) !important;
+			color: white !important;
+		}
+
+		.btn-reject:hover {
+			background-color: var(--danger-color) !important;
+			color: white !important;
+		}
+	</style>
+}

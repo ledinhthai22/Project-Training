@@ -1,0 +1,61 @@
+@using TestPJ.Web.Startup
+@{
+    ViewBag.CurrentPageName = PageNames.Author;
+}
+
+<div class="ui-page-wrapper">
+    <div class="ui-page-header">
+        <div class="ui-page-header__left">
+            <h1 class="ui-page-header__title">Author</h1>
+            <p class="ui-page-header__sub">Quản lý thông tin chi tiết các tác giả</p>
+        </div>
+        <div class="ui-page-header__actions">
+            <button class="ui-btn ui-btn--primary" id="btn-add-author">
+                <i class="fa fa-plus"></i> Add Author
+            </button>
+        </div>
+    </div>
+
+    <div class="ui-card">
+        <div class="ui-card__body">
+            <div class="d-flex flex-wrap gap-2 mb-4">
+                <button class="ui-btn ui-btn--success ui-btn--sm" id="btn-import">
+                    <i class="fa fa-upload"></i> Import
+                </button>
+                <button class="ui-btn ui-btn--warning ui-btn--sm" id="btn-export">
+                    <i class="fa fa-download"></i> Export
+                </button>
+                <input type="file" id="importFile" accept=".xlsx,.xls" style="display:none;">
+            </div>
+
+            <div class="table-responsive">
+                <table class="ui-table" id="AuthorTable">
+                    <thead>
+                        <tr>
+                            <th>@L("Name")</th>
+                            <th class="text-center">@L("Age")</th>
+                            <th class="text-center">@L("Sex")</th>
+                            <th>@L("Address")</th>
+                            <th class="text-center" style="width: 150px;">@L("Actions")</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade ui-modal" id="AuthorModal" tabindex="-1" role="dialog" data-bs-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content"></div>
+    </div>
+</div>
+
+@section styles {
+    <link rel="stylesheet" href="~/css/common-ui.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <script src="~/view-resources/Views/Author/Index.js" asp-append-version="true"></script>
+}

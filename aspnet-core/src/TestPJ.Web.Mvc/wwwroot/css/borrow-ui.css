@@ -1,0 +1,235 @@
+﻿/* =============================================
+    BORROW UI — Library Editorial Theme
+    Phối hợp phong cách Thư viện cổ điển & Hiện đại
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+    --navy: #1a2540;
+    --navy-light: #243055;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --ivory: #f9f7f2;
+    --slate: #5a6580;
+    --slate-light: #e4e8f0;
+    --danger: #c0392b;
+    --success: #1e7e5e;
+    --white: #ffffff;
+    --shadow-sm: 0 2px 8px rgba(26, 37, 64, .08);
+    --shadow-md: 0 6px 24px rgba(26, 37, 64, .12);
+    --radius: 12px;
+    --transition: 0.25s ease;
+}
+
+/* --- Tổng quan --- */
+body, .kt-content {
+    background: var(--ivory);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--navy);
+}
+
+/* --- Thẻ Card chính --- */
+.ui-card {
+    background: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.ui-card__body {
+    padding: 2rem;
+}
+
+/* --- Header & Tiêu đề --- */
+.ui-page-header {
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--slate-light);
+    margin-bottom: 2rem;
+}
+
+.ui-page-header__title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+}
+
+.ui-page-header__sub {
+    color: var(--slate);
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+}
+
+/* --- Bảng Table (Phong cách Editorial) --- */
+.ui-table-container {
+    border: 1px solid var(--slate-light);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.ui-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--white);
+}
+
+    .ui-table thead th {
+        background: var(--navy);
+        color: var(--white);
+        font-weight: 600;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        padding: 1rem;
+        border: none;
+        text-align: center;
+    }
+
+    .ui-table tbody tr {
+        transition: background-color var(--transition);
+        border-bottom: 1px solid var(--slate-light);
+    }
+
+        .ui-table tbody tr:hover {
+            background-color: #f1f4f9;
+        }
+
+    .ui-table td {
+        padding: 1.1rem 1rem;
+        vertical-align: middle;
+        font-size: 0.85rem;
+        color: var(--navy);
+        border-bottom: 1px solid var(--slate-light);
+    }
+
+/* --- Nút bấm (Buttons) --- */
+.ui-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+    border-radius: 8px;
+    transition: all var(--transition);
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+}
+
+    .ui-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(26, 37, 64, 0.15);
+    }
+
+.ui-btn--primary {
+    background: var(--navy);
+    color: var(--white);
+}
+
+    .ui-btn--primary:hover {
+        background: var(--navy-light);
+        color: var(--gold-light);
+    }
+
+.ui-btn--outline-danger {
+    background: transparent;
+    border: 1.5px solid var(--danger);
+    color: var(--danger);
+}
+
+    .ui-btn--outline-danger:hover {
+        background: var(--danger);
+        color: var(--white);
+    }
+
+/* --- Huy hiệu (Badges) --- */
+.badge {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.bg-soft-gold {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.bg-soft-success {
+    background: rgba(30, 126, 94, 0.1);
+    color: var(--success);
+    border: 1px solid rgba(30, 126, 94, 0.2);
+}
+
+/* --- Ô nhập liệu (Inputs) --- */
+.ui-filter-input {
+    height: 42px;
+    border: 1.5px solid var(--slate-light);
+    border-radius: 8px;
+    padding: 0 1rem;
+    font-family: 'DM Sans', sans-serif;
+    transition: all var(--transition);
+    background: #fdfcf9;
+}
+
+    .ui-filter-input:focus {
+        outline: none;
+        border-color: var(--gold);
+        box-shadow: 0 0 0 4px rgba(201, 168, 76, 0.12);
+        background: var(--white);
+    }
+
+/* --- Modal --- */
+.ui-modal .modal-content {
+    border-radius: var(--radius);
+    border: none;
+    box-shadow: var(--shadow-md);
+}
+
+.ui-modal .modal-header {
+    background: linear-gradient(135deg, var(--navy), var(--slate));
+    color: var(--white);
+    font-family: 'Playfair Display', serif;
+}
+
+.ui-modal .modal-footer {
+    background: var(--ivory);
+    border-top: 1px solid var(--slate-light);
+}
+
+/* --- Responsive Table (Dành cho Mobile) --- */
+@media (max-width: 768px) {
+    .ui-table thead {
+        display: none;
+    }
+
+    .ui-table tbody tr {
+        display: block;
+        margin-bottom: 1rem;
+        border: 1px solid var(--slate-light);
+        border-radius: 8px;
+    }
+
+    .ui-table td {
+        display: flex;
+        justify-content: space-between;
+        text-align: right;
+        border-bottom: 1px solid var(--slate-light);
+    }
+
+        .ui-table td::before {
+            content: attr(data-label);
+            font-weight: 700;
+            color: var(--slate);
+            text-transform: uppercase;
+            font-size: 0.7rem;
+        }
+}

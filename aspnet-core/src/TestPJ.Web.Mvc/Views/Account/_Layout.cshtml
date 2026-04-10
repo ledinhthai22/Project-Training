@@ -1,0 +1,63 @@
+@using Abp.Configuration.Startup
+@using Abp.Web.Security.AntiForgery
+@using TestPJ
+@using TestPJ.Web.Resources
+@inject IAbpAntiForgeryManager AbpAntiForgeryManager
+@inject IWebResourceManager WebResourceManager
+@inject ILanguageManager LanguageManager
+@inject IMultiTenancyConfig MultiTenancyConfig
+@{
+    Layout = null;
+    AbpAntiForgeryManager.SetCookie(Context);
+
+    var pageTitle = !string.IsNullOrWhiteSpace(ViewBag.Title) ? ViewBag.Title + " / " : "";
+    pageTitle += "TestPJ";
+    
+    var hideTenantChange = ViewBag.HideTenantChange != null && ViewBag.HideTenantChange == true;
+    var showTenantChange = MultiTenancyConfig.IsEnabled && !hideTenantChange;
+}
+<!DOCTYPE html>
+<html lang="@LanguageManager.CurrentLanguage.Name">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+
+    <title>@pageTitle</title>
+    
+    @await Html.PartialAsync("_Styles.cshtml")
+    @RenderSection("styles", required: false)
+</head>
+<body class="hold-transition login-page" style="background: #f8f9fa; min-height: 100vh; display: flex; align-items: center; justify-content: center;">
+    <div class="login-box" style="width: 420px; max-width: 90%;">
+        <div class="login-logo mb-4">
+            <a href="/" class="text-decoration-none" style="font-size: 2rem; font-weight: 700; color: #1a56db;">
+                <i class="fa fa-book-reader me-2"></i>TestPJ
+            </a>
+        </div>
+        <div class="card shadow-sm border-0" style="border-radius: 12px; overflow: hidden;">
+            @if (showTenantChange)
+            {
+                <div class="card-header bg-white border-bottom-0 pt-4 pb-0 px-4">
+                    <vc:tenant-change></vc:tenant-change>
+                </div>
+            }
+            <div class="card-body login-card-body p-4">
+                @RenderBody()
+            </div>
+            <div class="card-footer bg-light border-top-0 px-4 py-3">
+                <vc:account-languages></vc:account-languages>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-md-12 text-center text-muted">
+                <small>&copy; @DateTime.Now.Year TestPJ. <b>Version </b> @AppVersionHelper.Version [@AppVersionHelper.ReleaseDate.ToString("yyyyMMdd")]</small>
+            </div>
+        </div>
+    </div>
+    @await Html.PartialAsync("_Scripts.cshtml")
+    @RenderSection("scripts", required: false)
+    @WebResourceManager.RenderScripts()
+   
+</body>
+</html>

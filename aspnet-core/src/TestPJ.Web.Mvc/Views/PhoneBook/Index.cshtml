@@ -1,0 +1,112 @@
+@model TestPJ.Web.Models.PhoneBook.IndexViewModel
+@using TestPJ.Web.Startup
+@using TestPJ.Authorization
+@using TestPJ
+
+@{
+    ViewBag.CurrentPageName = PageNames.PhoneBook;
+}
+
+<div class="ui-page-wrapper">
+    <div class="ui-page-header">
+        <div class="ui-page-header__left">
+            <h1 class="ui-page-header__title">Phone Book</h1>
+            <p class="ui-page-header__sub">Quản lý danh bạ người dùng và thông tin liên lạc</p>
+        </div>
+        <div class="ui-page-header__actions">
+            <button class="ui-btn ui-btn--primary" data-bs-toggle="modal" data-bs-target="#CreatePersonModal">
+                <i class="fa fa-plus-circle me-1"></i> Tạo mới
+            </button>
+            <button class="ui-btn ui-btn--danger" id="DeleteSelected">
+                <i class="fa fa-trash me-1"></i> Xóa đã chọn
+            </button>
+            @* @if (IsGranted(PermissionNames.Pages_Tenant_PhoneBook_Approve))
+            { *@
+                <button type="button" id="OpenApprovalsButton" class="ui-btn ui-btn--success">
+                    <i class="fa fa-check-square me-1"></i> Phê duyệt
+                </button>
+            @* } *@
+        </div>
+    </div>
+
+    <div class="ui-card">
+        <div class="ui-card__body">
+            <!-- Search Toolbar -->
+            <div class="d-flex flex-wrap gap-3 mb-4 align-items-end">
+                <div class="flex-grow-1">
+                    <form method="get" action="@Url.Action("Index")" class="d-flex">
+                        <div class="input-group" style="max-width: 500px;">
+                            <span class="input-group-text bg-white">
+                                <i class="fa fa-search text-muted"></i>
+                            </span>
+                            <input type="text" name="Filter" value="@Model.Filter" class="form-control ui-filter-input" placeholder="Tìm tên, họ, email..." />
+                            <button class="ui-btn ui-btn--outline-primary" type="submit">
+                                <i class="fa fa-search"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Main Table -->
+            <div class="table-responsive ui-table-container">
+                <table id="PeopleTable" class="ui-table table-hover">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;" class="text-center">
+                                <input type="checkbox" id="selectAllPeople" />
+                            </th>
+                            <th data-label="Tên">@L("Name")</th>
+                            <th data-label="Họ">@L("Surname") </th>
+                            <th data-label="Email">@L("EmailAddress") </th>
+                            <th data-label="Balance">@L("Balance") </th>
+                            <th style="width: 160px;" class="text-center" data-label="Thao tác">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Skeleton loading will be handled by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Fallback List (hidden, for JS if needed) -->
+            <div id="AllPeopleList" style="display:none">
+                @await Html.PartialAsync("_PeopleList", Model)
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modals (already modern) -->
+<div class="modal fade ui-modal" id="CreatePersonModal" tabindex="-1" role="dialog" aria-labelledby="CreatePersonModalLabel" data-bs-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content ui-modal-content">
+            @await Html.PartialAsync("_CreatePersonModal")
+        </div>
+    </div>
+</div>
+
+<div class="modal fade ui-modal" id="EditPersonModal" tabindex="-1" role="dialog" aria-labelledby="EditPersonModalLabel" data-bs-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content ui-modal-content"></div>
+    </div>
+</div>
+
+<div class="modal fade ui-modal" id="ApprovalsModal" tabindex="-1" role="dialog" aria-labelledby="ApprovalsModalLabel" data-bs-backdrop="static">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content ui-modal-content"></div>
+    </div>
+</div>
+
+@section styles {
+   <link rel="stylesheet" href="~/css/common-ui.css" asp-append-version="true" />
+    <style>
+        .btn-icon-only { width: 36px; height: 36px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: .375rem; }
+        .btn-icon-only i { font-size: 1.1rem; }
+        .action-buttons .ui-btn + .ui-btn { margin-left: .5rem; }
+    </style>
+}
+
+@section scripts {
+    <script src="~/view-resources/Views/PhoneBook/Index.js" asp-append-version="true"></script>
+}

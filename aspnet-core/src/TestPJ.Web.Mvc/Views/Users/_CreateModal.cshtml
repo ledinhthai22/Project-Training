@@ -1,0 +1,105 @@
+@using Abp.Authorization.Users
+@using TestPJ.Web.Models.Common.Modals
+@using TestPJ.Web.Models.Users
+@model UserListViewModel
+@{
+    Layout = null;
+}
+<div class="modal fade ui-modal" id="UserCreateModal" tabindex="-1" role="dialog" aria-labelledby="UserCreateModalLabel" data-bs-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content ui-modal-content">
+            <div class="ui-modal-header">
+                <h5 class="ui-modal-title">
+                    <i class="fa fa-user-plus me-2 text-primary"></i> @L("CreateNewUser")
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form name="userCreateForm" role="form" class="form-horizontal">
+                <div class="modal-body">
+                    <ul class="nav nav-pills ui-nav-pills mb-4" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" data-bs-toggle="tab" role="tab" href="#create-user-details">
+                                <i class="fa fa-info-circle me-2"></i>@L("UserDetails")
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-bs-toggle="tab" role="tab" href="#create-user-roles">
+                                <i class="fa fa-user-shield me-2"></i>@L("UserRoles")
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="tab-content">
+                        <div role="tabpanel" class="tab-pane fade show active" id="create-user-details">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="mb-3 required">
+                                        <label class="ui-filter-label">@L("UserName")</label>
+                                        <input type="text" class="ui-filter-input" name="UserName" required maxlength="@AbpUserBase.MaxUserNameLength" minlength="2" placeholder="Nhập tên đăng nhập...">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3 required">
+                                        <label class="ui-filter-label">@L("EmailAddress")</label>
+                                        <input type="email" class="ui-filter-input" name="EmailAddress" required maxlength="@AbpUserBase.MaxEmailAddressLength" placeholder="example@gmail.com">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3 required">
+                                        <label class="ui-filter-label">@L("Surname")</label>
+                                        <input type="text" class="ui-filter-input" name="Surname" required maxlength="@AbpUserBase.MaxSurnameLength" placeholder="Nhập họ...">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3 required">
+                                        <label class="ui-filter-label">@L("Name")</label>
+                                        <input type="text" class="ui-filter-input" name="Name" required maxlength="@AbpUserBase.MaxNameLength" placeholder="Nhập tên...">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3 required">
+                                        <label class="ui-filter-label">@L("Password")</label>
+                                        <input type="password" class="ui-filter-input" name="Password" id="Password" required maxlength="@AbpUserBase.MaxPlainPasswordLength" placeholder="Nhập mật khẩu...">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3 required">
+                                        <label class="ui-filter-label">@L("ConfirmPassword")</label>
+                                        <input type="password" class="ui-filter-input" name="ConfirmPassword" id="ConfirmPassword" required maxlength="@AbpUserBase.MaxPlainPasswordLength" placeholder="Xác nhận mật khẩu...">
+                                    </div>
+                                </div>
+                                <div class="col-12 mt-2">
+                                    <div class="form-check form-switch p-0">
+                                        <label class="ui-filter-label mb-2">@L("IsActive")</label>
+                                        <div class="d-flex align-items-center">
+                                            <input class="form-check-input ms-0 me-2" type="checkbox" name="IsActive" value="true" id="CreateUserIsActive" checked style="width: 2.5em; height: 1.25em;" />
+                                            <label class="form-check-label fw-600" for="CreateUserIsActive">Hoạt động</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div role="tabpanel" class="tab-pane fade" id="create-user-roles">
+                            <div class="p-3 border rounded bg-light">
+                                <div class="row g-2">
+                                    @foreach (var role in Model.Roles)
+                                    {
+                                        <div class="col-md-6">
+                                            <div class="form-check ui-checkbox-wrapper">
+                                                <input class="form-check-input" type="checkbox" name="role" id="role-@role.Id" value="@role.NormalizedName" title="@role.Description" />
+                                                <label class="form-check-label ms-2" for="role-@role.Id" title="@role.DisplayName">@role.Name</label>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ui-modal-footer mt-4">
+                    <button type="button" class="ui-btn ui-btn--outline" data-bs-dismiss="modal">@L("Cancel")</button>
+                    <button type="submit" class="ui-btn ui-btn--primary save-button">@L("Save")</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

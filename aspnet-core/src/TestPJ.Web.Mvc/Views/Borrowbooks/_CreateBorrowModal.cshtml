@@ -1,0 +1,264 @@
+@using TestPJ
+@using TestPJ.Entities
+@using TestPJ.Web.Models.Common.Modals
+
+<div class="ui-modal-header">
+	<h5 class="ui-modal-title">
+		<i class="fa fa-plus-circle me-2 text-primary"></i> @L("CreateNewBorrowBook")
+	</h5>
+</div>
+
+<div class="modal-body">
+	<form id="CreateBorrowForm" name="createBorrowForm" role="form" novalidate class="form-validation">
+		<div class="row g-3">
+			<div class="col-md-6">
+				<div class="mb-3">
+					<label class="ui-filter-label">@L("Book")</label>
+					<div class="input-group">
+						<select class="ui-filter-input" name="BookId" id="BookId"></select>
+						<button type="button" class="ui-btn ui-btn--outline ui-btn--sm ms-1" id="btn-add-book" title="Thêm sách mới"><i class="fa fa-plus"></i></button>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-md-6">
+				<div class="mb-3">
+					<label class="ui-filter-label">@L("BorrowName") (@L("Person"))</label>
+					<div class="input-group">
+						<select class="ui-filter-input" name="BorrowerId" id="BorrowerId"></select>
+						<button type="button" class="ui-btn ui-btn--outline ui-btn--sm ms-1" id="btn-add-person" title="Thêm người mượn mới"><i class="fa fa-plus"></i></button>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-12">
+				<div class="mb-3">
+					<label class="ui-filter-label">@L("BookName")</label>
+					<input class="ui-filter-input" type="text" name="BookName" required />
+				</div>
+			</div>
+
+			<div class="col-md-6">
+				<div class="mb-3">
+					<label class="ui-filter-label">@L("Category")</label>
+					<div class="input-group">
+						<input class="ui-filter-input" type="text" name="Category" required />
+						<button type="button" class="ui-btn ui-btn--outline ui-btn--sm ms-1" id="btn-add-category" title="Thêm thể loại"><i class="fa fa-plus"></i></button>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-md-6">
+				<div class="mb-3">
+					<label class="ui-filter-label">@L("Author")</label>
+					<div class="input-group">
+						<input class="ui-filter-input" type="text" name="Author" required />
+						<button type="button" class="ui-btn ui-btn--outline ui-btn--sm ms-1" id="btn-add-author" title="Thêm tác giả"><i class="fa fa-plus"></i></button>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-md-6">
+				<div class="mb-3">
+					<label class="ui-filter-label">@L("BorrowDate")</label>
+					<input class="ui-filter-input" type="date" name="BorrowDate" value="@DateTime.Now.ToString("yyyy-MM-dd")" required />
+				</div>
+			</div>
+
+			<div class="col-md-6">
+				<div class="mb-3">
+					<label class="ui-filter-label">@L("DueDate")</label>
+					<input class="ui-filter-input" type="date" name="DueDate" value="@DateTime.Now.AddDays(14).ToString("yyyy-MM-dd")" required />
+				</div>
+			</div>
+
+			<div class="col-md-6">
+				<div class="mb-3">
+					<label class="ui-filter-label">@L("BorrowName") (Tên hiển thị)</label>
+					<input class="ui-filter-input" type="text" name="BorrowName" required />
+				</div>
+			</div>
+
+			<div class="col-md-6">
+				<div class="mb-3">
+					<label class="ui-filter-label">@L("Quanlity")</label>
+					<input class="ui-filter-input" type="number" name="Quanlity" min="1" required value="1" />
+				</div>
+			</div>
+
+			<div class="col-12">
+				<div class="mb-3">
+					<label class="ui-filter-label d-block">@L("Version")</label>
+					<div class="d-flex gap-4 mt-2">
+						<div class="form-check ui-checkbox-wrapper">
+							<input class="form-check-input" type="radio" name="Version" id="soft" value="true" required>
+							<label class="form-check-label ms-2" for="soft">Soft (Điện tử)</label>
+						</div>
+						<div class="form-check ui-checkbox-wrapper">
+							<input class="form-check-input" type="radio" name="Version" id="hard" value="false" required>
+							<label class="form-check-label ms-2" for="hard">Hard (Sách in)</label>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="ui-modal-footer mt-4">
+			<button type="button" class="ui-btn ui-btn--outline close-button" data-bs-dismiss="modal">@L("Cancel")</button>
+			<button type="button" class="ui-btn ui-btn--primary save-button">@L("Save")</button>
+		</div>
+	</form>
+</div>
+
+<div class="modal fade ui-modal" id="QuickAddPersonModal" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content ui-modal-content">
+			<div class="ui-modal-header">
+				<h5 class="ui-modal-title"><i class="fa fa-user-plus me-2 text-primary"></i> Thêm người mượn</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+			</div>
+			<div class="modal-body">
+				<div class="mb-3">
+					<label class="ui-filter-label">Họ</label>
+					<input class="ui-filter-input" id="person-surname" placeholder="Nhập họ..." />
+				</div>
+				<div class="mb-3">
+					<label class="ui-filter-label">Tên</label>
+					<input class="ui-filter-input" id="person-name" placeholder="Nhập tên..." />
+				</div>
+				<div class="mb-3">
+					<label class="ui-filter-label">Email</label>
+					<input class="ui-filter-input" id="person-email" placeholder="example@gmail.com" />
+				</div>
+			</div>
+			<div class="ui-modal-footer">
+				<button class="ui-btn ui-btn--outline" data-bs-dismiss="modal">Đóng</button>
+				<button class="ui-btn ui-btn--primary" id="btn-save-person">Lưu</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Quick Add Author Modal -->
+<div class="modal fade ui-modal" id="QuickAddAuthorModal" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content ui-modal-content">
+			<div class="ui-modal-header">
+				<h5 class="ui-modal-title"><i class="fa fa-user-edit me-2 text-primary"></i> Thêm tác giả</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+			</div>
+			<div class="modal-body">
+				<div class="mb-3">
+					<label class="ui-filter-label">Tên tác giả</label>
+					<input class="ui-filter-input" id="author-name" placeholder="Nhập tên tác giả..." />
+				</div>
+				<div class="mb-3">
+					<label class="ui-filter-label">Tuổi</label>
+					<input type="number" class="ui-filter-input" id="author-age" />
+				</div>
+				<div class="mb-3">
+					<label class="ui-filter-label">Giới tính</label>
+					<select class="ui-filter-input" id="author-sex">
+						<option value="true">Nam</option>
+						<option value="false">Nữ</option>
+					</select>
+				</div>
+				<div class="mb-3">
+					<label class="ui-filter-label">Địa chỉ</label>
+					<input class="ui-filter-input" id="author-address" placeholder="Nhập địa chỉ..." />
+				</div>
+			</div>
+			<div class="ui-modal-footer">
+				<button class="ui-btn ui-btn--outline" data-bs-dismiss="modal">Đóng</button>
+				<button class="ui-btn ui-btn--primary" id="btn-save-author">Lưu</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Quick Add Category Modal -->
+<div class="modal fade" id="QuickAddCategoryModal" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">Thêm thể loại</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+			</div>
+			<div class="modal-body">
+				<div class="mb-3">
+					<label class="form-label">Tên thể loại</label>
+					<input class="form-control" id="category-name" />
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+				<button class="btn btn-primary" id="btn-save-category">Lưu</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Quick Add Book Modal -->
+<div class="modal fade ui-modal" id="QuickAddBookModal" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content ui-modal-content">
+			<div class="ui-modal-header">
+				<h5 class="ui-modal-title"><i class="fa fa-book me-2 text-primary"></i> Thêm sách mới</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+			</div>
+			<div class="modal-body">
+				<div class="row g-3">
+					<div class="col-12">
+						<div class="mb-3">
+							<label class="ui-filter-label">Tên sách</label>
+							<input class="ui-filter-input" id="book-name" placeholder="Nhập tên sách..." required />
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label class="ui-filter-label">Tác giả</label>
+							<div class="input-group">
+								<select class="ui-filter-input" id="book-author"></select>
+								<button type="button" class="ui-btn ui-btn--outline ui-btn--sm ms-1" id="btn-quick-author" title="Thêm tác giả"><i class="fa fa-plus"></i></button>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label class="ui-filter-label">Thể loại</label>
+							<div class="input-group">
+								<select class="ui-filter-input" id="book-category"></select>
+								<button type="button" class="ui-btn ui-btn--outline ui-btn--sm ms-1" id="btn-quick-category" title="Thêm thể loại"><i class="fa fa-plus"></i></button>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="mb-3">
+							<label class="ui-filter-label">Giá</label>
+							<input type="number" class="ui-filter-input" id="book-price" value="0" required />
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="mb-3">
+							<label class="ui-filter-label">Số lượng</label>
+							<input type="number" class="ui-filter-input" id="book-qty" value="1" required />
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="mb-3">
+							<label class="ui-filter-label">Trạng thái</label>
+							<select class="ui-filter-input" id="book-status">
+								<option value="true">Active (Hoạt động)</option>
+								<option value="false">Inactive (Ngừng)</option>
+							</select>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="ui-modal-footer">
+				<button class="ui-btn ui-btn--outline" data-bs-dismiss="modal">Đóng</button>
+				<button class="ui-btn ui-btn--primary" id="btn-save-book">Lưu</button>
+			</div>
+		</div>
+	</div>
+</div>
